@@ -9,24 +9,22 @@ zebrakow is a simple job scheduler for Paludis. It is a bash script that wraps c
 #### 1. Jobs
 Every `cave` transaction initiated from `zebrakow` is called a job. These jobs have a set of metadata attached to them, most of which lets you easily identify a certain job and inspect its status. Some are subject to change dynamically, and are marked with a '*'. The following metadata is attached to every job:
 
-* INVOCATION_ID - A 128-bit ID which is the same as the `InvocationID` of the unit the job runs in.
+* JOB_ID - A 128-bit UUID which is the same as the `InvocationID` of the unit the job runs in.
 * CMDLINE - The `cave` command line passed to zebrakow for the initiated job.
-* TIME - The time of invocation, in RFC 5322 format.
+* TIME - The time the job has been running since.
 * UNIT - The name of the unit the job is running in.
 * SLICE - The slice unit the job is running in.
 * STATUS - The status of the job. *
-* CAVE_PID - PID of `cave` in the job.
-***
+* PID - PID of `cave` in the job.
+
 * MEMORY - The memory consumed by the job. *
 * TASKS - The number of processes running in the job. *
 * CPU - CPU time being consumed by the job, in seconds. *
 * CGROUP - The cgroup the job lies in.
-* IP_IN - The amount of data downloaded, in bytes. *
-* IP_OUT - The amount of data uploaded, in bytes. *
-* STDOUT - The value of the `StandardOutput=` directive in the job's unit (and we allow all values it accepts).
-* STDERR - Same as above, but for the `StandardError=` directive.
-***
-* MACHINE - The machine the job is running on. It can be the hostname of the host, a container, or a remote host.
+* IP - The amount of data exchanged, in bytes. *
+* LOG_TARGET - The location of logs, and has the same value as the `StandardOutput=` directive of the unit.
+
+* MACHINE_HOSTNAME - The hostname of the machine the job is running on.
 * MACHINE_ID - The machine-id of the machine the job is running on.
 * MACHINE_PRETTY_HOSTNAME - Pretty hostname of the machine the job is running on (as configured in /etc/machine-info).
 * MACHINE_LOCATION - Location of the machine the job is running on (as configured in /etc/machine-info).
@@ -35,41 +33,39 @@ Workflow:
 
 ```bash
 $ zebrakow -l
-  
-  JOB_ID=b09bb18ee3eb4240be5388782781b148
-  STATUS=Building sys-apps/inetutils...  
-  TIME=Thu, 11 Jan 2018 10:51:05 (Running for nearly 6 hours)
-  CMDLINE=cave resolve world -c -Cs -km -Km
+/run/zebrakow
+├── 943a43243cd3404fb111784c79e9d954
+│   └── UNIT -> run-4321.service
+└── b09bb18ee3eb4240be5388782781b148
+    └── UNIT -> run-u4412.service
 
-1 job listed.
+2 job(s) listed
 ```
 
 ```bash
-$ zebrakow -m b09bb18ee3eb4240be5388782781b148
-INVOCATION_ID=b09bb18ee3eb4240be5388782781b148
+$ zebrakow -j b09bb18ee3eb4240be5388782781b148 -m
+JOB_ID=b09bb18ee3eb4240be5388782781b148
 CMDLINE=cave resolve world -c -Cs -km -Km
-TIME=Thu, 11 Jan 2018 10:51:05 +0000
-UNIT=zebrakow-b09bb18ee3eb4240be5388782781b148.service
+TIME=Running since Fri 2018-01-12 21:38:25 IST; 11min ago
+UNIT=run-u4412.service
 SLICE=prio-0.slice
 STATUS=Starting merge to filesystem...
 
 MEMORY=234.7M
 TASKS=23
 CPU=1.45s
-CGROUP=/prio-0.slice/zebrakow-b09bb18ee3eb4240be5388782781b148.service
-IP_IN=0B
-IP_OUT=0B
-STDOUT=journal
-STDERR=inherit
+CGROUP=/prio-0.slice/run-u4412.service
+IP=0B in, 0B out
+LOG_TARGET=journal
 
-MACHINE=delta
+MACHINE_HOSTNAME=delta
 MACHINE_ID=cabbd0ab8b7742b5a135974616f592a1
 MACHINE_PRETTY_HOSTNAME=Workstation
 MACHINE_LOCATION=London, UK.
 ```
 
 ```bash
-$ zebrakow -f -j b09bb18ee3eb4240be5388782781b148
+$ zebrakow -j b09bb18ee3eb4240be5388782781b148 -f
 -- Logs begin at Sun 2017-12-24 17:45:05 UTC. --
 Jan 11 16:46:03 delta systemd[1]: Started /usr/bin/cave resolve inetutils -x.
 ...
@@ -87,8 +83,8 @@ Jan 11 16:46:45 delta cave[25007]: checking host system type... x86_64-pc-linux-
 Jan 11 16:46:45 delta cave[25007]: checking for a BSD-compatible install... /usr/bin/ginstall -c
 Jan 11 16:46:45 delta cave[25007]: checking whether build environment is sane... yes
 ...
-Jan 11 16:46:52 delta systemd[1]: zebrakow-b09bb18ee3eb4240be5388782781b148.service: Consumed 12.566s CPU time, received 0B IP traffic, sent 0B IP traffic
+Jan 11 16:46:52 delta systemd[1]: run-u4412.service: Consumed 12.566s CPU time, received 0B IP traffic, sent 0B IP traffic
 ```
-TODO OTHER STUFF
-#### 2. Slice
-Each slice is a resource bundle to put your job into. Slices are configurable, and you can create as many as you want, and then put one or more jobs inside them, to be able to control how much resources a certain job or a group of jobs get.
+
+#### 2. Slices
+Each slice is a resource unit to put your job into. Slices are configurable in systemd, and you can ofcourse create as many as you want, and then put one or more jobs inside them, to be able to control how much resources a certain job or a group of jobs get. All resource control options from `systemd.resource-control(5) apply.`
