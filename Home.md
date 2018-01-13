@@ -2,7 +2,7 @@
 
 ### Introduction
 
-zebrakow is a simple job scheduler for Paludis. It is a bash script that wraps cave into it's own transient systemd service, and lifts a lot of concepts from systemd's execution engine to flexibly create a build scheduling tool that allows the user to put the builds in the background and forget about them, or to interactively allow the user to interact with a certain *machine* they are operating on to run builds and/or debug them. The tool uses systemd and it's various components throughout, therefore one must have a certain level of understanding of it. There are a few concepts that zebrakow is designed around, to abstract away details and make management of builds more logical. zebrakow is still a WIP and should not be used for anything more than testing, as there may be bugs, and a lot of bugs.
+zebrakow is a simple job scheduler for Paludis. It is a bash script that wraps cave into it's own transient systemd service, and lifts a lot of concepts from systemd's execution engine to flexibly create a build scheduling tool that allows the user to put the builds in the background and forget about them, or to allow the user to interact with a certain *machine* they are operating on to run builds and/or debug them. The tool uses systemd and it's various components throughout, therefore one must have a certain level of understanding of it. There are a few concepts that zebrakow is designed around, to abstract away details and make management of builds more logical. zebrakow is still a WIP and should not be used for anything more than testing, as there may be bugs, and a lot of bugs.
 
 ### Terminology and Features
 
@@ -105,6 +105,8 @@ Every job has a machine context, and one machine can initiate jobs on another wh
 * A container runtime which registers with systemd-machined, like `rkt`, `nspawn`, etc.
 * A remote host, like `foo.bar.org`, `192.168.1.104`, etc.
 * The local machine.
+
+All machines need to booted with systemd during time of invocation.
 
 `zebrakow` has two options to augment this, `-H` and `-M`, which are the same as what systemd's control utilities use. Therefore, the value passed will be the same as what systemctl, journalctl, machinectl, and others accept. If none of these two are specified, it is assumed that `zebrakow` has to operate on the local machine.
 * Note: `-H` accepts the `user@remote.host.net:container` notation which the user could take advantage of in `zebrakow` to operate on a container on the remote host.
