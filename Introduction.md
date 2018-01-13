@@ -46,6 +46,6 @@ All machines need to be booted with systemd during time of invocation.
 * Note: `-H` accepts the `user@remote.host.net:container` notation which the user could take advantage of in `zebrakow` to operate on a container on the remote host.
 
 #### 4. Notifications and Inhibition
-`zebrakow` comes with a set of hooks for Paludis that set appropriate status messages for each job at each stage of the build. Thus, it becomes easy to quickly introspect what phase the build is in. It also inhibits all power options and keys as long as a job is running. Thus, only a privileged user can shutdown or reboot the machine during a job's runtime.
-The inhibitor lock is released after all jobs are complete. To inspect all inhibitor locks, one can run `systemd-inhibit`.
+`zebrakow` comes with a set of hooks for Paludis that set appropriate status messages for each job at each stage of the build. Thus, it becomes easy to quickly introspect what phase the build is in. It also inhibits all power options and keys as long as a job is running in the merge phase. Thus, only a privileged user can shutdown or reboot the machine during a job's merge phase.
+The inhibitor lock is released after all merge phases in jobs are complete. To inspect all inhibitor locks, one can run `systemd-inhibit`.
 
