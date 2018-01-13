@@ -106,9 +106,9 @@ Every job has a machine context, and one machine can initiate jobs on another wh
 * A remote host, like `foo.bar.org`, `192.168.1.104`, etc.
 * The local machine.
 
-All machines need to booted with systemd during time of invocation.
+All machines need to be booted with systemd during time of invocation.
 
-`zebrakow` has two options to augment this, `-H` and `-M`, which are the same as what systemd's control utilities use. Therefore, the value passed will be the same as what systemctl, journalctl, machinectl, and others accept. If none of these two are specified, it is assumed that `zebrakow` has to operate on the local machine.
+`zebrakow` has two options to augment this feature, `-H` and `-M`, which are the same as what systemd's control utilities use. Therefore, the value passed will be the same as what systemctl, journalctl, machinectl, and others accept. If none of these two are specified, it is assumed that `zebrakow` has to operate on the local machine.
 * Note: `-H` accepts the `user@remote.host.net:container` notation which the user could take advantage of in `zebrakow` to operate on a container on the remote host.
 
 #### 4. Notifications and Inhibition
