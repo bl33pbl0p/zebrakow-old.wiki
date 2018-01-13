@@ -2,4 +2,4 @@
 
 ***
 
-![The zebrakow says MOOOO](http://ix.io/DXV)
+![](http://ix.io/DXV)
