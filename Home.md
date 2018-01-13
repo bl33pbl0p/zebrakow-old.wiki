@@ -1,3 +1,3 @@
 ### Welcome to the zebrakow wiki!
 
-![zebrakow](https://imgur.com/ZP7TNy3)
+![zebrakow goes MOO MOO!](https://i.imgur.com/ZP7TNy3.jpg)
