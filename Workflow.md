@@ -67,7 +67,8 @@ Jan 11 16:46:52 delta systemd[1]: run-u4412.service: Consumed 12.566s CPU time, 
 ```
 
 ```bash
-$ zebrakow -H kowalski@foobar.bar.foo cave resolve -1x inetutils
+$ zebrakow -H root@foobar.bar.foo cave resolve -1x inetutils
+Password:
 $ zebrakow -M epsilon cave resolve world -c -Cs -km -Km
 $ zebrakow -M epsilon -l
 /run/zebrakow
@@ -83,11 +84,12 @@ $ zebrakow -M epsilon -l
 └── 0 job(s) completed
 └── 2 job(s) failed
 $ zebrakow -H root@buildserver.foo:container23 -l
+Password:
 /run/zebrakow
-├── fuuc3343ccd404fb1117892qyw231ia
+├── buuc3343ccd404fb1117892qyw231iaa
     └── UNIT -> run-u9837.service
     └── STATE -> RUNNING
-└── asd18ee3eb4240bds234has9831b148
+└── asd18ee3eb4240bds234has9831b14813
     └── UNIT -> run-u9382.service
     └── STATE -> FAILED
 
