@@ -29,6 +29,8 @@ Every `cave` transaction initiated from `zebrakow` is called a job. These jobs h
 * MACHINE_PRETTY_HOSTNAME - Pretty hostname of the machine the job is running on (as configured in /etc/machine-info).
 * MACHINE_LOCATION - Location of the machine the job is running on (as configured in /etc/machine-info).
 
+Every job can be in one of these three `STATE`S, `RUNNING`, `COMPLETED`, or `FAILED`, which are self explanatory.
+
 Workflow:
 
 ```bash
