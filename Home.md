@@ -2,7 +2,7 @@
 
 ### Introduction
 
-zebrakow is a simple job scheduler for Paludis. It is a bash script that wraps cave into it's own transient systemd service, and lifts a lot of concepts from systemd's object oriented execution engine to flexibly create a build scheduling tool that allows the user to put the builds in the background and forget about them, or to interactively allow the user to interact with a certain *machine* they are operating on to run builds and/or debug them. The tool uses systemd and it's various components throughout, therefore one must have a certain level of understanding of it. There are a few concepts that zebrakow is designed around, to abstract away details and make management of builds more logical. zebrakow is still a WIP and should not be used for anything more than testing, as there may be bugs, incorrect behaviour, or design inconsistencies outright! 
+zebrakow is a simple job scheduler for Paludis. It is a bash script that wraps cave into it's own transient systemd service, and lifts a lot of concepts from systemd's execution engine to flexibly create a build scheduling tool that allows the user to put the builds in the background and forget about them, or to interactively allow the user to interact with a certain *machine* they are operating on to run builds and/or debug them. The tool uses systemd and it's various components throughout, therefore one must have a certain level of understanding of it. There are a few concepts that zebrakow is designed around, to abstract away details and make management of builds more logical. zebrakow is still a WIP and should not be used for anything more than testing, as there may be bugs, and a lot of bugs.
 
 ### Concepts
 
@@ -35,7 +35,7 @@ Workflow:
 $ zebrakow -l
 /run/zebrakow
 ├── 943a43243cd3404fb111784c79e9d954
-│   └── UNIT -> run-4321.service
+│   └── UNIT -> run-u4321.service
 └── b09bb18ee3eb4240be5388782781b148
     └── UNIT -> run-u4412.service
 
@@ -44,6 +44,9 @@ $ zebrakow -l
 
 ```bash
 $ zebrakow -j b09bb18ee3eb4240be5388782781b148 -m
+
+Unit run-u4412.service has JOB_ID b09bb18ee3eb4240be5388782781b148
+
 JOB_ID=b09bb18ee3eb4240be5388782781b148
 CMDLINE=cave resolve world -c -Cs -km -Km
 TIME=Running since Fri 2018-01-12 21:38:25 IST; 11min ago
@@ -66,6 +69,9 @@ MACHINE_LOCATION=London, UK.
 
 ```bash
 $ zebrakow -j b09bb18ee3eb4240be5388782781b148 -f
+
+Unit run-u4412.service has JOB_ID b09bb18ee3eb4240be5388782781b148
+
 -- Logs begin at Sun 2017-12-24 17:45:05 UTC. --
 Jan 11 16:46:03 delta systemd[1]: Started /usr/bin/cave resolve inetutils -x.
 ...
