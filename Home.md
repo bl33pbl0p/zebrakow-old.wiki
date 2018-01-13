@@ -40,7 +40,11 @@ $ zebrakow -l
 └── b09bb18ee3eb4240be5388782781b148
     └── UNIT -> run-u4412.service
     └── STATE -> RUNNING
+
 2 job(s) listed
+└── 1 job(s) running
+└── 1 job(s) completed
+└── 0 job(s) failed
 ```
 
 ```bash
@@ -103,7 +107,7 @@ Every job has a machine context, and one machine can initiate jobs on another wh
 * The local machine.
 
 `zebrakow` has two options to augment this, `-H` and `-M`, which are the same as what systemd's control utilities use. Therefore, the value passed will be the same as what systemctl, journalctl, machinectl, and others accept. If none of these two are specified, it is assumed that `zebrakow` has to operate on the local machine.
-*Note: `-H` accepts the `user@remote.host.net:container` notation which the user could take advantage of in `zebrakow` to operate on a container on the remote host.
+* Note: `-H` accepts the `user@remote.host.net:container` notation which the user could take advantage of in `zebrakow` to operate on a container on the remote host.
 
 #### 4. Notifications and Inhibition
 `zebrakow` comes with a set of hooks for Paludis that set appropriate status messages for each job at each stage of the build. Thus, it becomes easy to quickly introspect what phase the build is in. It also inhibits all power options and keys as long as a job is running. Thus, only a privileged user can shutdown or reboot the machine during a job's runtime.
