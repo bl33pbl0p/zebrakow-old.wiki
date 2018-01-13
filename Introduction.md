@@ -29,12 +29,15 @@ Every `cave` transaction initiated from `zebrakow` is called a job. These jobs h
 * MACHINE_PRETTY_HOSTNAME - Pretty hostname of the machine the job is running on (as configured in /etc/machine-info).
 * MACHINE_LOCATION - Location of the machine the job is running on (as configured in /etc/machine-info).
 
-Every job can be in one of these three `STATE`S, `RUNNING`, `COMPLETED`, or `FAILED`, which are self explanatory.
+Every job can be in one of these three states, `RUNNING`, `COMPLETED`, or `FAILED`, held by the `STATE` key on listing, which are self explanatory.
 
 #### 2. Slices
 Each slice is a resource unit to put your job into. Slices are configurable in systemd, and you can ofcourse create as many as you want, and then put one or more jobs inside them, to be able to control how much resources a certain job or a group of jobs get. All resource control options from `systemd.resource-control(5)` apply. A sample slice named `zebrakow.slice` is already shipped with `zebrakow`, and all jobs run in this slice by default.
 
-#### 3. Machines and Remotability
+#### 3. Profiles
+Job Profiles are much like slices except that they carry execution properties that apply to a specific job, directly exposing some of the directives in `systemd.service(5)`, `systemd.resource-control(5)`, and `systemd.exec(5)` for resource control to sandboxing and much more. Again, one can create as many generic profiles and then invoke the job by specifying it in the `-P` argument. A default profile `zebrakow.profile` is shipped and used by default with `zebrakow` and contains tested settings.
+
+#### 4. Machines and Remotability
 Every job has a machine context, and one machine can initiate jobs on another which will transparently appear in the `zebrakow` listings of that machine. A machine can be any one of these:
 * A container runtime which registers with systemd-machined, like `rkt`, `nspawn`, etc.
 * A remote host, like `foo.bar.org`, `192.168.1.104`, etc.
@@ -45,7 +48,7 @@ All machines need to be booted with systemd during time of invocation.
 `zebrakow` has two options to augment this feature, `-H` and `-M`, which are the same as what systemd's control utilities use. Therefore, the value passed will be the same as what systemctl, journalctl, machinectl, and others accept. If none of these two are specified, it is assumed that `zebrakow` has to operate on the local machine.
 * Note: `-H` accepts the `user@remote.host.net:container` notation which the user could take advantage of in `zebrakow` to operate on a container on the remote host.
 
-#### 4. Notifications and Inhibition
+#### 5. Notifications and Inhibition
 `zebrakow` comes with a set of hooks for Paludis that set appropriate status messages for each job at each stage of the build. Thus, it becomes easy to quickly introspect what phase the build is in. It also inhibits all power options and keys as long as a job is running in the merge phase. Thus, only a privileged user can shutdown or reboot the machine during a job's merge phase.
 The inhibitor lock is released after all merge phases in jobs are complete. To inspect all inhibitor locks, one can run `systemd-inhibit`.
 
