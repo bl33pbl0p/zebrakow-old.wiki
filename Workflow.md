@@ -84,10 +84,10 @@ $ zebrakow -M epsilon -l
 └── 2 job(s) failed
 $ zebrakow -H root@buildserver.foo:container23 -l
 /run/zebrakow
-├── f33a43343ccd404fb1117892qyw231ia
+├── fuuc3343ccd404fb1117892qyw231ia
     └── UNIT -> run-u9837.service
     └── STATE -> RUNNING
-└── 21bb18ee3eb4240bds234has9831b148
+└── asd18ee3eb4240bds234has9831b148
     └── UNIT -> run-u9382.service
     └── STATE -> FAILED
 
